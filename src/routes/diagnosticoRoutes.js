@@ -33,7 +33,8 @@ async function casosEnMemoria() {
     await prepararTabla();
     const { rows } = await pool.query(
         `SELECT presion_alta, presion_baja, temp_evaporador, temp_ambiente, confirmado
-         FROM diagnostico_ac WHERE confirmado IS NOT NULL`);
+         FROM diagnostico_ac
+         WHERE confirmado IS NOT NULL AND COALESCE(observaciones, '') NOT LIKE '[SIMULADO]%'`);
     return CASOS_BASE.concat(rows.map(r => ({
         presion_alta: Number(r.presion_alta),
         presion_baja: Number(r.presion_baja),
@@ -44,7 +45,7 @@ async function casosEnMemoria() {
     })));
 }
 
-function validarLectura(body) {
+export function validarLectura(body) {
     const lectura = {};
     for (const [campo, [min, max]] of Object.entries(RANGOS)) {
         const v = body?.[campo];
@@ -122,7 +123,8 @@ router.get('/', async (req, res) => {
         const { rows: [m] } = await pool.query(`
             SELECT COUNT(*)::int AS total,
                    COUNT(confirmado)::int AS confirmados,
-                   COUNT(*) FILTER (WHERE confirmado = diagnostico)::int AS acertados
+                   COUNT(*) FILTER (WHERE confirmado = diagnostico)::int AS acertados,
+                   COUNT(confirmado) FILTER (WHERE COALESCE(observaciones, '') NOT LIKE '[SIMULADO]%')::int AS aprendidos
             FROM diagnostico_ac`);
         res.json({ historial: rows, metricas: m, clases: CLASES });
     } catch (error) {

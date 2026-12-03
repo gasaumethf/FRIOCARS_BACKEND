@@ -18,6 +18,7 @@ import ordenRoutes from './src/routes/ordenRoutes.js';     // ← NUEVO
 import cotizacionRoutes from './src/routes/cotizacionRoutes.js'; //COTIZACIONES 
 import catalogoRoutes from './src/routes/catalogoRoutes.js';
 import diagnosticoRoutes from './src/routes/diagnosticoRoutes.js'; // módulo IA
+import sensorRoutes from './src/routes/sensorRoutes.js';
 
 // ── CONFIG ────────────────────────────────────────────
 dotenv.config();
@@ -47,6 +48,7 @@ app.use('/api/ordenes', ordenRoutes);      // GET POST PUT PATCH DELETE /api/ord
 app.use('/api/cotizaciones', cotizacionRoutes) //COTIZACIONES 
 app.use('/api/catalogo', catalogoRoutes);
 app.use('/api/diagnostico', diagnosticoRoutes); // solo admin y trabajador
+app.use('/api/sensores', sensorRoutes); // lecturas del módulo de sensores
 
 
 // ── RUTA PRINCIPAL ────────────────────────────────────
