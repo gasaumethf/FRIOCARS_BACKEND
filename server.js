@@ -17,6 +17,7 @@ import tecnicoRoutes from './src/routes/tecnicoRoutes.js';   // ← NUEVO
 import ordenRoutes from './src/routes/ordenRoutes.js';     // ← NUEVO
 import cotizacionRoutes from './src/routes/cotizacionRoutes.js'; //COTIZACIONES 
 import catalogoRoutes from './src/routes/catalogoRoutes.js';
+import diagnosticoRoutes from './src/routes/diagnosticoRoutes.js'; // módulo IA
 
 // ── CONFIG ────────────────────────────────────────────
 dotenv.config();
@@ -45,6 +46,7 @@ app.use('/api/tecnicos', tecnicoRoutes);    // GET POST PUT DELETE /api/tecnicos
 app.use('/api/ordenes', ordenRoutes);      // GET POST PUT PATCH DELETE /api/ordenes ← NUEVO
 app.use('/api/cotizaciones', cotizacionRoutes) //COTIZACIONES 
 app.use('/api/catalogo', catalogoRoutes);
+app.use('/api/diagnostico', diagnosticoRoutes); // solo admin y trabajador
 
 
 // ── RUTA PRINCIPAL ────────────────────────────────────

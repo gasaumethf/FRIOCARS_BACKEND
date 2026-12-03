@@ -1,0 +1,45 @@
+{
+  "version": "1.0",
+  "refrigerante": "R-134a",
+  "estado": "Propuesta técnica pendiente de validación por mecánico experto",
+  "hechos": [
+    { "id": "H01", "si": [["presion_alta", "<", 30]], "entonces": "alta_muy_baja", "texto": "Presión de alta menor de 30 psi" },
+    { "id": "H02", "si": [["presion_alta", "<", "alta_min"]], "entonces": "alta_baja", "texto": "Presión de alta por debajo de lo esperado para la temperatura ambiente" },
+    { "id": "H03", "si": [["presion_alta", ">", "alta_max"]], "entonces": "alta_elevada", "texto": "Presión de alta por encima de lo esperado para la temperatura ambiente" },
+    { "id": "H04", "si": [["presion_baja", "<", 15]], "entonces": "baja_muy_baja", "texto": "Presión de baja menor de 15 psi" },
+    { "id": "H05", "si": [["presion_baja", ">=", 15], ["presion_baja", "<", 35]], "entonces": "baja_baja", "texto": "Presión de baja entre 15 y 35 psi" },
+    { "id": "H06", "si": [["presion_baja", ">=", 35], ["presion_baja", "<=", 55]], "entonces": "baja_normal", "texto": "Presión de baja en rango normal (35 a 55 psi)" },
+    { "id": "H07", "si": [["presion_baja", ">", 55]], "entonces": "baja_elevada", "texto": "Presión de baja mayor de 55 psi" },
+    { "id": "H08", "si": [["relacion_compresion", "<", 2.3]], "entonces": "compresion_pobre", "texto": "Relación de compresión menor de 2,3" },
+    { "id": "H09", "si": [["relacion_compresion", ">", 7]], "entonces": "compresion_excesiva", "texto": "Relación de compresión mayor de 7" },
+    { "id": "H10", "si": [["temp_evaporador", "<=", 8]], "entonces": "enfria_bien", "texto": "Evaporador a 8 °C o menos" },
+    { "id": "H11", "si": [["temp_evaporador", ">", 8]], "entonces": "enfria_mal", "texto": "Evaporador por encima de 8 °C" }
+  ],
+  "intermedias": [
+    { "id": "I01", "si": ["alta_muy_baja", "baja_muy_baja"], "entonces": "circuito_vacio", "texto": "Ambos lados casi sin presión" },
+    { "id": "I02", "si": ["baja_muy_baja", "compresion_excesiva"], "entonces": "paso_bloqueado", "texto": "Succión muy baja con descarga presente: el refrigerante no pasa" },
+    { "id": "I03", "si": ["compresion_pobre", "baja_elevada"], "entonces": "presiones_igualadas", "texto": "Las presiones tienden a igualarse" },
+    { "id": "I04", "si": ["alta_elevada"], "no": ["baja_muy_baja"], "entonces": "sobrepresion", "texto": "Hay sobrepresión en el lado de alta" }
+  ],
+  "diagnosticos": [
+    { "id": "D01", "si": ["circuito_vacio", "enfria_mal"], "diagnostico": "SIN_CARGA", "urgencia": "ALTA", "prioridad": 100 },
+    { "id": "D02", "si": ["paso_bloqueado", "enfria_mal"], "diagnostico": "RESTRICCION", "urgencia": "ALTA", "prioridad": 95 },
+    { "id": "D03", "si": ["presiones_igualadas", "enfria_mal"], "diagnostico": "COMPRESOR_DEFICIENTE", "urgencia": "ALTA", "prioridad": 90 },
+    { "id": "D04", "si": ["sobrepresion", "baja_elevada", "enfria_mal"], "diagnostico": "SOBRECARGA", "urgencia": "MEDIA", "prioridad": 80 },
+    { "id": "D05", "si": ["sobrepresion", "baja_normal", "enfria_mal"], "diagnostico": "CONDENSACION_DEFICIENTE", "urgencia": "MEDIA", "prioridad": 75 },
+    { "id": "D06", "si": ["baja_elevada", "enfria_mal"], "no": ["sobrepresion", "compresion_pobre"], "diagnostico": "VALVULA_EXPANSION_ABIERTA", "urgencia": "MEDIA", "prioridad": 70 },
+    { "id": "D07", "si": ["baja_baja", "enfria_mal"], "no": ["sobrepresion"], "diagnostico": "CARGA_BAJA", "urgencia": "BAJA", "prioridad": 65 },
+    { "id": "D08", "si": ["baja_normal", "enfria_bien"], "no": ["alta_baja"], "diagnostico": "NORMAL", "urgencia": "NINGUNA", "prioridad": 50 }
+  ],
+  "recomendaciones": {
+    "NORMAL": "El circuito trabaja dentro de lo esperado. Si persiste la queja, revisar flujo de aire, filtro de cabina y control.",
+    "SIN_CARGA": "Buscar la fuga (nitrógeno, tinte UV o detector), repararla, hacer vacío y cargar por peso.",
+    "CARGA_BAJA": "Revisar fugas antes de completar la carga. Recuperar, hacer vacío y cargar la cantidad del fabricante.",
+    "SOBRECARGA": "Recuperar refrigerante y cargar por peso según la etiqueta del vehículo.",
+    "CONDENSACION_DEFICIENTE": "Revisar electroventilador, limpieza y aletas del condensador y posible aire en el sistema.",
+    "COMPRESOR_DEFICIENTE": "Verificar embrague, correa y válvula de control antes de decidir cambiar el compresor.",
+    "RESTRICCION": "Revisar filtro secador, tubo de orificio o válvula de expansión y tuberías con escarcha o cambio brusco de temperatura.",
+    "VALVULA_EXPANSION_ABIERTA": "Revisar la válvula de expansión y la fijación y aislamiento de su bulbo sensor.",
+    "NO_CONCLUYENTE": "Las lecturas no coinciden con ninguna regla. Repetir mediciones y revisar manualmente."
+  }
+}
